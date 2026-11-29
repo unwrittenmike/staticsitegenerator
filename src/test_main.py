@@ -17,7 +17,7 @@ class TestMain(unittest.TestCase):
             [
                 mock.call.copy(),
                 mock.call.generate(
-                    "./content/index.md", "./template.html", "./public/index.html"
+                    "./content/index.md", "./template.html", "./docs/index.html"
                 ),
             ],
         )

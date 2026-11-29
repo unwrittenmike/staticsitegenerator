@@ -5,7 +5,7 @@ from shutil import copy, rmtree
 
 from html_utils import generate_page
 
-public_path = "./public"
+public_path = "./docs"
 static_path = "./static"
 
 
@@ -36,7 +36,7 @@ def copy_src_to_public(src_path, dest_path):
             copy_src_to_public(file_path, dest_file_path)
 
 
-def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path, basepath):
     files = listdir(dir_path_content)
     for file in files:
         src_file_path = join(dir_path_content, file)
@@ -47,9 +47,11 @@ def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
             if not file.endswith(".md"):
                 continue
             path = Path(dest_file_path)
-            print("PATH", path)
-            generate_page(src_file_path, template_path, path.with_suffix(".html"))
+            generate_page(
+                src_file_path, template_path, path.with_suffix(".html"), basepath
+            )
         else:
             mkdir(dest_file_path)
-            print("MKDIR", dest_file_path)
-            generate_pages_recursive(src_file_path, template_path, dest_file_path)
+            generate_pages_recursive(
+                src_file_path, template_path, dest_file_path, basepath
+            )

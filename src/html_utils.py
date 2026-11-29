@@ -68,7 +68,7 @@ def text_to_children(text):
     return html_nodes
 
 
-def generate_page(from_path, template_path, dest_path):
+def generate_page(from_path, template_path, dest_path, basepath):
     print(f"Generating page from {from_path} to {dest_path} using {template_path}")
 
     with open(template_path) as template_file:
@@ -79,9 +79,13 @@ def generate_page(from_path, template_path, dest_path):
     content = markdown_to_html_node(content_string).to_html()
     title = extract_title(content_string)
 
-    template_with_title_and_content = template_string.replace(
-        "{{ Title }}", title
-    ).replace("{{ Content }}", content)
+    template_with_title_and_content = (
+        template_string.replace("{{ Title }}", title)
+        .replace("{{ Content }}", content)
+        .replace('href="/', 'href="' + basepath)
+        .replace('src="/', 'src="' + basepath)
+    )
+
     with open(dest_path, "w") as f:
         f.write(template_with_title_and_content)
 

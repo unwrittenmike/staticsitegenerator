@@ -24,5 +24,25 @@ class TestHtmlNode(unittest.TestCase):
         expected_props_html = 'class="text" id="main"'
         self.assertEqual(node.props_to_html(), expected_props_html)
 
+    def test_props_to_html_none(self):
+        self.assertEqual(HtmlNode("p", "text").props_to_html(), "")
+
+    def test_props_to_html_empty_dict(self):
+        self.assertEqual(HtmlNode("p", "text", props={}).props_to_html(), "")
+
+    def test_repr_empty(self):
+        self.assertEqual(repr(HtmlNode()), "HtmlNode()")
+
+    def test_to_html_not_implemented(self):
+        with self.assertRaises(NotImplementedError):
+            HtmlNode("p", "text").to_html()
+
+    def test_not_equal_different_props(self):
+        self.assertNotEqual(
+            HtmlNode("a", "x", props={"href": "1"}),
+            HtmlNode("a", "x", props={"href": "2"}),
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

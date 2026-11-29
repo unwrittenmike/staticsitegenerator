@@ -1,6 +1,10 @@
-from textnode import TextNode
+from recursive_copy import copy_static_files, generate_pages_recursive
+
+
 def main():
-    textnode = TextNode("This is some anchor text", "link", "https://www.boot.dev")
-    print(textnode)
-    
-main()
+    copy_static_files()
+    generate_pages_recursive("./content", "./template.html", "./public")
+
+
+if __name__ == "__main__":
+    main()
